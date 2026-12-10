@@ -1,0 +1,84 @@
+Git - Version Control System (VCS)
+Git is a Version Control System. It stores information about your project's commit history, so you can track changes, revert to previous versions, and collaborate safely.
+
+NOTE:
+Most Git actions like staging, committing, and viewing history happen in your local repository.
+
+Only push and pull interact with remote servers like GitHub, GitLab, or Bitbucket to upload or download changes.
+
+1. Git Config - First Time Setup
+Before you start, configure Git. This is important because every Git commit uses this information to record who made the change.
+
+>> bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+To verify:
+
+>>bash
+git config --list
+
+2. Configuration Levels
+There are 3 levels of Git configuration:
+
+System: Applies to all users on the computer
+command:	git config --system
+
+Global: Applies to the current user (most commonly used)
+command:	git config --global
+
+Local: Applies to a specific repository only
+command:	git config --local
+
+Order of Precedence (highest to lowest):
+
+Local > Global > System
+
+This means a Local setting will override Global, and Global will override System.
+
+3. Creating a New Repository
+You have 2 ways to create a repository:
+
+Create a repository locally, initialize Git in it, then link it to GitHub.
+Create a repository on GitHub and clone it to your local system.
+Method 1: Create Locally
+
+Create a new folder:
+
+>> bash
+command:	mkdir project_name
+
+Navigate into it:
+
+>> bash
+command:	cd project_name
+
+Initialize Git in that folder:
+
+>> bash
+command:	git init
+
+4. What is a Repository?
+A Git repository is a folder that tracks changes. It stores all your project's history and versions.
+
+When you run git init, Git creates a hidden folder named .git inside your project. This folder contains all the tracking data. Do not delete or edit it manually.
+
+To see hidden folders:
+
+>> bash
+command:	ls -a
+
+To see all files in the folder:
+
+>> bash
+command:	ls
+5. Tracked vs. Untracked Files
+Create a new file in your project folder, then check its status:
+
+>> bash
+command:	git status
+git status shows which files are tracked and what has changed.
+
+1. Untracked Files: Files in your project folder that Git is not yet tracking. Git will not save their history until you add them.
+
+2. Tracked Files: Files that Git is watching for changes. Git will record their versions when you commit.
+
